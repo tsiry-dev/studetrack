@@ -12,4 +12,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/counter', [CounterController::class, 'index'])->name('counter.index');
 Route::get('/counter/show', [CounterController::class, 'show'])->name('counter.show');
 
+require __DIR__.'/category.php';
 require __DIR__.'/settings.php';

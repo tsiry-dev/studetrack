@@ -19,7 +19,6 @@ class MakeModuleService extends Command
         $module = Str::studly($this->argument('module'));
         $name = Str::studly($this->argument('name'));
 
-        // Automatically append Service suffix.
         $name = Str::endsWith($name, 'Service')
             ? $name
             : "{$name}Service";
@@ -30,7 +29,6 @@ class MakeModuleService extends Command
             return self::FAILURE;
         }
 
-        // Derive the repository contract name.
         $repositoryName = Str::beforeLast($name, 'Service');
         $contractName = "{$repositoryName}RepositoryInterface";
 
@@ -39,7 +37,6 @@ class MakeModuleService extends Command
             "Modules/{$module}/Contracts/{$contractName}.php"
         );
 
-        // Contract must exist before generating the service.
         if (! File::exists($contractPath)) {
             $this->components->error(
                 "Contract {$contractName} not found. Create it first."
@@ -60,7 +57,6 @@ class MakeModuleService extends Command
         File::ensureDirectoryExists($directory);
 
         $namespace = "App\\Modules\\{$module}\\Services";
-
         $propertyName = Str::camel($repositoryName);
 
         $content = <<<PHP
@@ -76,13 +72,30 @@ class {$name}
         private readonly {$contractName} \${$propertyName},
     ) {}
 
-    // Add your business logic here.
+    public function findAll()
+    {
+        return \$this->{$propertyName}->findAll();
+    }
 
-    // Example:
-    // public function findAll()
-    // {
-    //     return \$this->{$propertyName}->findAll();
-    // }
+    public function findById(int \$id)
+    {
+        return \$this->{$propertyName}->findById(\$id);
+    }
+
+    public function create(array \$data)
+    {
+        return \$this->{$propertyName}->create(\$data);
+    }
+
+    public function update(int \$id, array \$data)
+    {
+        return \$this->{$propertyName}->update(\$id, \$data);
+    }
+
+    public function delete(int \$id): bool
+    {
+        return \$this->{$propertyName}->delete(\$id);
+    }
 }
 
 PHP;

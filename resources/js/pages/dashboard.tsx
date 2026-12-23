@@ -32,5 +32,8 @@ Dashboard.layout = {
             title: 'Dashboard',
             href: dashboard(),
         },
+        {
+            title: 'Statistiques',
+        },
     ],
 };
